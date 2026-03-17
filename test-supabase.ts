@@ -13,12 +13,11 @@ if (!supabaseUrl || !supabaseKey) {
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 async function test() {
-  const { data, error } = await supabase.from('users').select('*');
+  const { data, error } = await supabase.from('schools').select('*');
   if (error) {
-    console.error('Error fetching users:', error.message);
+    console.error('Error fetching schools:', error.message);
   } else {
-    console.log('Users found:', data.length);
-    console.log(data);
+    console.log('Schools found:', data.length);
   }
 }
 

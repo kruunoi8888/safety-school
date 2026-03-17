@@ -250,10 +250,17 @@ async function startServer() {
   // Global error handler (should be after all routes)
   app.use(errorHandler);
 
+  return app;
+}
+
+const app = await startServer();
+
+if (process.env.NODE_ENV !== "production" || process.env.RUN_LOCAL === "true") {
+  const PORT = parseInt(process.env.PORT || "3000", 10);
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on http://localhost:${PORT}`);
   });
 }
 
-startServer();
+export default app;
 
